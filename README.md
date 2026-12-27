@@ -8,6 +8,8 @@ A mono guitar effect pedal on a Raspberry Pi Pico (RP2040), in bare-metal C++23 
 
 > Start with headphones off your ears or a small amp at low volume: a bug can make very loud noise.
 
+What comes next is in [docs/roadmap.md](docs/roadmap.md).
+
 ## Effects
 
 The program button steps through them; the two knobs mean something else in each.
