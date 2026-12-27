@@ -2,3 +2,11 @@
 /output
 /.cache
 /compile_commands.json
+/hardware/*.kicad_prl
+/hardware/*.lck
+/hardware/*-backups/
+/hardware/erc.*
+/hardware/drc.*
+/hardware/pedal.net
+/hardware/pedal.dsn
+__pycache__/

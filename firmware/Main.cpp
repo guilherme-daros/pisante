@@ -3,7 +3,8 @@
 //
 //   GP10  footswitch, to ground         GP11  program button, to ground
 //   GP12  relay for true bypass: high while the effect is on (optional; without it the bypass is a buffered one)
-//   GP25  LED: 1 to 4 flashes every two seconds for the program; dark in between when bypassed, lit when on
+//   GP13  the same LED signal for one in the enclosure, through a resistor to ground (optional)
+//   GP25  on-board LED: 1 to 4 flashes every two seconds for the program; dark in between when bypassed, lit when on
 //   Audio and knob pins: see the backend. GP14 and GP15 are left alone, as Consulate's bootloader reads them.
 
 #include <algorithm>
@@ -83,9 +84,10 @@ constexpr auto kProgramNames =
 using Footswitch = rp2040::hal::GpioPin<10>;
 using ProgramButton = rp2040::hal::GpioPin<11>;
 using Relay = rp2040::hal::GpioPin<12>;
+using PanelLed = rp2040::hal::GpioPin<13>;
 
-static_assert(
-    rp2040::hal::pins_are_exclusive<rp2040::board::pico::LedPin, Backend, Footswitch, ProgramButton, Relay>());
+static_assert(rp2040::hal::pins_are_exclusive<rp2040::board::pico::LedPin, Backend, Footswitch, ProgramButton, Relay,
+                                              PanelLed>());
 
 // 192 KB of the 256: 1.9 s at 50 kHz, 2 s at 48 kHz.
 constinit std::array<pedal::Sample, 96'000> g_delay_memory{};
@@ -170,9 +172,11 @@ int main() {
   auto footswitch = Footswitch{};
   auto program_button = ProgramButton{};
   auto relay = Relay{};
+  auto panel_led = PanelLed{};
   footswitch.init_input(rp2040::hal::Pull::Up);
   program_button.init_input(rp2040::hal::Pull::Up);
   relay.init_output(/*initial_high=*/false);
+  panel_led.init_output(/*initial_high=*/false);
 
   auto backend = Backend{};
   backend.init();
@@ -214,7 +218,9 @@ int main() {
       const auto controls = panel.update(inputs, now);
       g_shared.controls.store(controls.pack(), kRelaxed);
       relay.write(bypass_relay.update(controls.active, now));
-      led.set(pedal::led_on(now_ms, controls));
+      const auto lit = pedal::led_on(now_ms, controls);
+      led.set(lit);
+      panel_led.write(lit);
     }
 
     const auto connected = usb.connected();

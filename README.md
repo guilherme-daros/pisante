@@ -56,6 +56,7 @@ To build against another Consulate checkout, configure with `-DCONSULATE_ROOT=/p
 | GP11 | program button to ground |
 | GP12 | relay driver for true bypass, high while the effect is on (optional) |
 | GP27, GP28 | knobs A and B: 10k linear potentiometers between 3V3 and AGND, 100 nF from each wiper to AGND |
+| GP13 | the same signal as the on-board LED, for an LED in the enclosure: through 1k to ground (optional) |
 | GP25 | on-board LED: flashes the program number every 2 s, dark in between when bypassed, lit when on |
 
 GP14 and GP15 are left free because Consulate's bootloader reads them. Never drive a relay coil from the pin itself: use
@@ -85,6 +86,40 @@ toggles bypass, `n` changes program, so none of the switches is needed at first.
 2. Turn the knobs: A and B must go from 0 to 4095.
 3. A signal in, bypassed: `peak in` moves and stays below 100%, and the same sound comes out.
 4. Each program with `b` and `n`, watching `busy`: it has to stay well below the block time printed next to it.
+
+## Circuit board
+
+`hardware/` is a KiCad 10 project for the whole pedal: `pedal.kicad_sch` (also as `pedal-schematic.pdf`) and
+`pedal.kicad_pcb`, two layers, 100 x 85 mm. **It has never been built.** It passes KiCad's checks, which say nothing
+about how it sounds.
+
+- All parts are through-hole except the Pico, which is soldered flat to the board by its castellated edges. Buy one without
+  headers and test it over USB before soldering it.
+- A Pico or a Pico W fits; the board has no copper around the W's antenna. The firmware does not support the W yet: it has
+  no radio code, and it drives GP25 as the on-board LED, which on a W is the radio's chip select.
+- KiCad warns that A1 differs from its library: that copy of the antenna gap also names inner layers, which this board does
+  not have.
+- Power is a 9 V centre-negative pedal supply, or USB. The footswitch is wired to J4.
+- RV3 trims the input gain (1 to 5.5) and RV4 the output level. Start with both low.
+- With the relay released, or no power, the guitar goes straight to the amplifier.
+- It is for the `PedalAdcPwm` firmware only. `PedalI2s` needs a codec, which this board has no connector for.
+- Before ordering, check the footprints against the parts you buy: the jacks (Neutrik NMJ4HFD2), the potentiometers
+  (Alpha RD901F), the relay (Kemet EC2-5NU, whose coil has a polarity) and the DC socket.
+
+`3dmodels/` has the two models KiCad does not ship. The jack is Neutrik's own file, unmodified and under their copyright,
+from their [product page](https://www.neutrik.com/en/product/nmj4hfd2); the potentiometer is drawn from Alpha's data sheet
+by `scripts/make_potentiometer.py`, with a 15 mm shaft.
+
+Fabrication files, from `hardware/`, with `kicad-cli`:
+
+```sh
+kicad-cli pcb export gerbers pedal.kicad_pcb -o ../output/fab/ --layers F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts
+kicad-cli pcb export drill pedal.kicad_pcb -o ../output/fab/
+```
+
+`scripts/make_schematic.py` and `scripts/make_board.py` made the first version, with
+[Freerouting](https://github.com/freerouting/freerouting) for the tracks. From here on edit in KiCad: the scripts
+overwrite the files.
 
 ## How it works
 
