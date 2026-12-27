@@ -17,7 +17,7 @@ OX, OY = 50.0, 50.0
 PLACE = {
     "A1": (50, 27.2, 0),
     # connectors on the edges
-    "J1": (83.2, 24, 0), "J2": (16.8, 42.2, 180), "J3": (15, 13.7, 270), "J4": (20, 80, 0),
+    "J1": (91.5, 27, 0), "J2": (91.5, 37, 0), "J3": (15, 13.7, 270), "J4": (20, 80, 0),
     # power
     "D1": (18.2, 18.5, 180), "C1": (23, 12.5, 0), "C2": (21.5, 18.5, 0), "U2": (23, 6, 0), "C3": (31, 12.5, 0),
     "C4": (30, 18.5, 0), "D2": (36.2, 22, 180),
@@ -37,13 +37,14 @@ PLACE = {
     "D4": (48.73, 65.2, 0), "R14": (34, 65.2, 0), "SW1": (46.75, 71.75, 0),
     "H1": (4, 4, 0), "H2": (96, 4, 0), "H3": (4, 81, 0), "H4": (96, 81, 0),
 }
-LABELS = [("GUITAR IN", 88, 44.2, 1.2), ("AMP OUT", 10, 22.2, 1.2), ("KNOB A", 25, 73, 1.2), ("KNOB B", 75, 73, 1.2),
+LABELS = [("GUITAR IN", 82, 27, 1.2), ("AMP OUT", 83, 37, 1.2),
+          ("TIP", 91.2, 31.7, 0.8), ("GND", 94.3, 31.7, 0.8), ("TIP", 91.2, 41.7, 0.8), ("GND", 94.3, 41.7, 0.8), ("KNOB A", 25, 73, 1.2), ("KNOB B", 75, 73, 1.2),
           ("PROGRAM", 50, 79.2, 1.2), ("FOOTSWITCH", 30.5, 79, 0.9), ("GAIN", 75.8, 20, 0.8), ("LEVEL", 83.4, 47, 0.8),
-          ("9V, CENTRE -", 6, 15.4, 0.8), ("GUITAR PEDAL rev 1", 68, 82.5, 1.0)]
+          ("9V, CENTRE -", 6, 15.4, 0.8), ("PISANTE rev 2", 68, 82.5, 1.0)]
 # Ground pads whose thermal spokes are blocked by neighbouring tracks: joined to the planes without a gap.
 SOLID = {("RV2", "1")}
 # Reference text moved away from pads and other text: ref: (x, y)
-REFS = {"A1": (36, 3.1), "J1": (74.5, 35), "J2": (25.5, 34), "J3": (8.6, 7.7), "J4": (15.6, 80), "RV1": (25, 65),
+REFS = {"A1": (36, 3.1), "J1": (87.6, 24.3), "J2": (87.6, 34.3), "J3": (8.6, 7.7), "J4": (15.6, 80), "RV1": (25, 65),
         "RV2": (75, 65), "RV3": (75.8, 21.5), "RV4": (83.4, 48.6), "U2": (33, 5), "C1": (24.25, 8.4), "C3": (32.25, 8.4),
         "C5": (93.9, 72), "C7": (93.9, 61), "C15": (78.25, 59.1), "Q1": (93.8, 7.4), "D4": (54.6, 65.2)}
 
@@ -52,8 +53,7 @@ REFS = {"A1": (36, 3.1), "J1": (74.5, 35), "J2": (25.5, 34), "J3": (8.6, 7.7), "
 ANTENNA = (29, 52.2, 62.2, 62.2)
 
 # 3D models KiCad does not ship: footprint: (file in 3dmodels/, offset, rotation)
-MODELS = {"Jack_6.35mm_Neutrik_NMJ4HFD2_Horizontal": ("Neutrik_NMJ4HFD2.step", (17.05, -8.115, 8.35), (180, 0, -90)),
-          "Potentiometer_Alpha_RD901F-40-00D_Single_Vertical": ("Alpha_RD901F-40-00D.step", (0, 0, 0), (0, 0, 0))}
+MODELS = {"Potentiometer_Alpha_RD901F-40-00D_Single_Vertical": ("Alpha_RD901F-40-00D.step", (0, 0, 0), (0, 0, 0))}
 
 
 def at(x, y):

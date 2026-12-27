@@ -195,7 +195,6 @@ C_FP = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 CP_FP = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 TRIM_FP = "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
 POT_FP = "Potentiometer_THT:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical"
-JACK_FP = "Connector_Audio:Jack_6.35mm_Neutrik_NMJ4HFD2_Horizontal"
 XH_FP = "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 
 H = dict(rot=90, refpos=(0, -1.3), valpos=(0, 1.4), just=None)   # lying two-pin part, pin 1 on the left
@@ -376,14 +375,13 @@ wire("K1.4", (34, 101))
 label("IN_JACK", 34, 101, 270)
 wire("K1.9", (38, 101))
 label("OUT_JACK", 38, 101, 270)
-for ref, value, y, net in (("J1", "INPUT", 91, "IN_JACK"), ("J2", "OUTPUT", 103, "OUT_JACK")):
-    place(ref, "Connector_Audio:AudioJack2_SwitchT", value, 56, y, fp=JACK_FP, refpos=(-3, -3), valpos=(-3, -2))
-    wire(f"{ref}.T", (66, y))
-    label(net, 66, y, 180)
-    wire(f"{ref}.S", (62, y - 1), (62, y - 2), (68, y - 2), (68, y + 2))
-    power("GND", (68, y + 2))
-wire("J1.TN", (68, 92))
-no_connect("J2.TN")
+for ref, value, y, net in (("J1", "GUITAR IN", 92, "IN_JACK"), ("J2", "AMP OUT", 98, "OUT_JACK")):
+    place(ref, "Connector_Generic:Conn_01x02", value, 64, y, fp=XH_FP, refpos=(1, 0), valpos=(1, 1))
+    wire(f"{ref}.1", (55, y))
+    label(net, 55, y)
+    wire(f"{ref}.2", (60, y + 1), (60, y + 2))
+    power("GND", (60, y + 2))
+text("6.35 mm jacks in the enclosure, on shielded cable:\\n1 = tip, 2 = sleeve. On the guitar jack, join the\\nswitch lug of the tip to the sleeve: silent when unplugged.", 52, 104)
 
 # --- Controls ---------------------------------------------------------------------------------------------------------
 box(79, 60, 122, 98, "Controls")
@@ -443,7 +441,7 @@ for a, b in wires:
 
 sheet = ["kicad_sch", ["version", "20250610"], ["generator", Q("eeschema")], ["generator_version", Q("9.99")],
          ["uuid", Q(root_uuid)], ["paper", Q("A3")],
-         ["title_block", ["title", Q("Guitar pedal")], ["date", Q("2026-12-26")], ["rev", Q("1")],
+         ["title_block", ["title", Q("Pisante guitar pedal")], ["date", Q("2026-12-27")], ["rev", Q("2")],
           ["comment", 1, Q("PedalAdcPwm firmware: guitar GP26, output GP6")]],
          ["lib_symbols"] + list(lib_symbols.values())] + items + \
         [["sheet_instances", ["path", Q("/"), ["page", Q("1")]]], ["embedded_fonts", "no"]]

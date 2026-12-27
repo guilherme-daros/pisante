@@ -102,15 +102,17 @@ about how it sounds.
 - KiCad warns that A1 differs from its library: that copy of the antenna gap also names inner layers, which this board does
   not have.
 - Power is a 9 V centre-negative pedal supply, or USB. The footswitch is wired to J4.
+- The two 6.35 mm jacks sit in the enclosure, not on the board: J1 is the guitar and J2 the amplifier, both 2-pin JST XH
+  with pin 1 to the tip and pin 2 to the sleeve. Use shielded cable, its shield on pin 2. On the guitar jack, join the
+  tip's switch lug to the sleeve, so that the pedal is silent with nothing plugged in.
 - RV3 trims the input gain (1 to 5.5) and RV4 the output level. Start with both low.
 - With the relay released, or no power, the guitar goes straight to the amplifier.
 - It is for the `PedalAdcPwm` firmware only. `PedalI2s` needs a codec, which this board has no connector for.
-- Before ordering, check the footprints against the parts you buy: the jacks (Neutrik NMJ4HFD2), the potentiometers
-  (Alpha RD901F), the relay (Kemet EC2-5NU, whose coil has a polarity) and the DC socket.
+- Before ordering, check the footprints against the parts you buy: the potentiometers (Alpha RD901F), the relay
+  (Kemet EC2-5NU, whose coil has a polarity) and the DC socket.
 
-`3dmodels/` has the two models KiCad does not ship. The jack is Neutrik's own file, unmodified and under their copyright,
-from their [product page](https://www.neutrik.com/en/product/nmj4hfd2); the potentiometer is drawn from Alpha's data sheet
-by `scripts/make_potentiometer.py`, with a 15 mm shaft.
+`3dmodels/` has the one model KiCad does not ship, the potentiometer, drawn from Alpha's data sheet by
+`scripts/make_potentiometer.py` with a 15 mm shaft.
 
 Fabrication files, from `hardware/`, with `kicad-cli`:
 
@@ -141,3 +143,7 @@ firmware/            Main.cpp and the two converter backends
 tests/               host tests
 third_party/consulate   submodule
 ```
+
+## License
+
+MIT, see [LICENSE.md](LICENSE.md).
