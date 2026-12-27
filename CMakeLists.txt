@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(guitar-pedal VERSION 0.1.0 LANGUAGES C CXX ASM)
+project(pisante VERSION 0.1.0 LANGUAGES C CXX ASM)
 
 # Two builds from this one file (see CMakePresets.json): with Consulate's RP2040 toolchain file it makes the firmware,
 # without it the unit tests, which run on the host.

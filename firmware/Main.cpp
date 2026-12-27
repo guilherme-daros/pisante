@@ -236,7 +236,7 @@ int main() {
     if (connected && greet_at != 0u && now >= greet_at) {
       greet_at = 0u;
       io::println();
-      io::println("=== Guitar pedal: {}, {} Hz ===", Backend::kName, Backend::kSampleRate);
+      io::println("=== Pisante: {}, {} Hz ===", Backend::kName, Backend::kSampleRate);
       if (!launched) {
         io::println("the audio core did not start");
       }

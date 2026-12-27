@@ -1,4 +1,4 @@
-# Guitar pedal
+# Pisante
 
 A mono guitar effect pedal on a Raspberry Pi Pico (RP2040), in bare-metal C++23 on
 [Consulate](https://github.com/guilherme-daros/consulate). It carries out Consulate's
