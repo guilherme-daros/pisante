@@ -1,4 +1,4 @@
 [submodule "third_party/consulate"]
 	path = third_party/consulate
-	url = git@github.com:guilherme-daros/consulate.git
+	url = https://github.com/guilherme-daros/consulate.git
 	branch = master
